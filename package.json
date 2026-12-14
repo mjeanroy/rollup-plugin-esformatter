@@ -40,7 +40,7 @@
     "magic-string": "0.30.21"
   },
   "devDependencies": {
-    "@babel/core": "7.29.17",
+    "@babel/core": "7.29.19",
     "@babel/preset-env": "7.29.17",
     "@babel/register": "7.29.17",
     "@eslint/eslintrc": "3.3.6",
