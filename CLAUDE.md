@@ -17,7 +17,6 @@ All npm scripts go through gulp tasks (`gulpfile.js` → `scripts/*/index.js`):
 - `pnpm run lint`: ESLint (airbnb-base, `eslint.config.cjs`) over root `*.js`, `src/`, `test/`, `scripts/`. Any warning counts as a failure. Add `--file <path>` (repeatable; a file, directory or glob) to lint only those paths, e.g. `pnpm run lint --file src/rollup-plugin.js`. A `--file` that matches nothing is an error. `build`, `test` and `release` always lint the whole project and ignore `--file`.
 - `pnpm run build`: clean + lint, then bundle `src/index.js` into `dist/index.js` (CJS) with Rollup (`scripts/build/rollup.config.js`).
 - `pnpm run tdd`: watches `src/` and `test/` and reruns jasmine on each change. It does not run once at startup.
-- `pnpm run changelog`: conventional-changelog.
 - `pnpm run release[:patch|:minor|:major]`: runs the full test pipeline, force-adds `dist/`, runs `npm version`, then `git rm`s `dist/` in a follow-up "prepare next release" commit. `dist/` is only committed on release tags.
 
 ### Running a single file or test
@@ -77,7 +76,8 @@ These are set in `eslint.config.cjs`, on top of airbnb-base:
 
 ## Conventions
 
-- Commit messages use the conventional-commit form, e.g. `chore: …`, `chore(ci): …`, `chore(deps-dev): …`. `CHANGELOG.md` is generated from them by `pnpm run changelog`.
+- Commit messages use the conventional-commit form, e.g. `chore: …`, `chore(ci): …`, `chore(deps-dev): …`.
+- `CHANGELOG.md` is hand-written: one section per release, newest first, with human-readable entries. All dependency upgrades of a release collapse into a single "Dependency upgrades." line. Breaking changes are prefixed with **Breaking:**.
 - `README.md` keeps its own hand-written "ChangeLogs" section, which is updated per release separately from `CHANGELOG.md`.
 - Every code example in `README.md` must be valid and work as written: correct syntax, `require` lines inside the code block, and options the plugin actually honours. When you change an example or the behavior it shows, check it by running the snippet against the built plugin with real rollup.
-- When you add a new plugin option, document it in `README.md` together with the version that introduces it, e.g. "(since 3.2.0)". Also add it to that version's entry in the README "ChangeLogs" section.
+- When you add a new plugin option, document it in `README.md` together with the version that introduces it, e.g. "(since 3.2.0)". Also add it to that version's entry in the README "ChangeLogs" section and in `CHANGELOG.md`.
