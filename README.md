@@ -10,7 +10,7 @@ Install the plugin with NPM:
 
 Compatibility:
 
-- Use `rollup-plugin-esformatter@3.x.x` with `rollup@1.x.x` up to `rollup@4.x.x` (requires node >= 14)
+- Use `rollup-plugin-esformatter@3.x.x` with `rollup@1.x.x` up to `rollup@5.x.x` (requires node >= 14; rollup 5 itself requires node >= 22.22)
 - Use `rollup-plugin-esformatter@2.x.x` with `rollup@1.x.x` or `rollup@2.x.x`
 - Use `rollup-plugin-esformatter@1.x.x` with `rollup@1.x.x`
 - Use `rollup-plugin-esformatter@0.x.x` with `rollup@0.x.x`
@@ -67,6 +67,8 @@ module.exports = {
 
 ## ChangeLogs
 
+- 3.2.0
+  - Support rollup ^5.0.0
 - 3.1.0
   - Support rollup ^4.0.0
   - Dependency upgrades
